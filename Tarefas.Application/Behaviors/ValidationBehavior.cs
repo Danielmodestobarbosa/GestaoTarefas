@@ -14,15 +14,15 @@ public sealed class ValidationBehavior<TRequest, TResponse>(
         RequestHandlerDelegate<TResponse> next,
         CancellationToken cancellationToken)
     {
-        if (!validators.Any())
+        var validatorsList = validators.ToList();
+
+        if (validatorsList.Count == 0)
             return await next();
 
-        var context = new ValidationContext<TRequest>(request);
-
         var validationResults = await Task.WhenAll(
-            validators.Select(validator =>
+            validatorsList.Select(validator =>
                 validator.ValidateAsync(
-                    context,
+                    new ValidationContext<TRequest>(request),
                     cancellationToken)));
 
         var failures = validationResults
@@ -30,7 +30,7 @@ public sealed class ValidationBehavior<TRequest, TResponse>(
             .Where(error => error is not null)
             .ToList();
 
-        if (failures.Any())
+        if (failures.Count > 0)
             throw new ValidationException(failures);
 
         return await next();

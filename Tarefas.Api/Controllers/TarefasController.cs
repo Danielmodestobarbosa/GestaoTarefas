@@ -14,14 +14,8 @@ namespace Tarefas.Api.Controllers;
 
 [ApiController]
 [Route("api/tarefas")]
-public class TarefasController : ControllerBase
+public class TarefasController(IMediator mediator) : ControllerBase
 {
-    private readonly IMediator _mediator;
-
-    public TarefasController(IMediator mediator)
-    {
-        _mediator = mediator;
-    }
 
     [HttpGet]
     [EndpointSummary("Obtém as tarefas cadastradas no sistema com paginação.")]
@@ -34,7 +28,7 @@ public class TarefasController : ControllerBase
             pageNumber,
             pageSize);
 
-        var response = await _mediator.Send(query, cancellationToken);
+        var response = await mediator.Send(query, cancellationToken);
 
         return Ok(response);
     }
@@ -47,7 +41,7 @@ public class TarefasController : ControllerBase
     {
         var query = new ObterTarefaPorIdQuery(id);
 
-        var response = await _mediator.Send(query, cancellationToken);
+        var response = await mediator.Send(query, cancellationToken);
 
         if (response is null)
             return NotFound();
@@ -66,7 +60,7 @@ public class TarefasController : ControllerBase
             request.Descricao,
             request.Prioridade);
 
-        var response = await _mediator.Send(command, cancellationToken);
+        var response = await mediator.Send(command, cancellationToken);
 
         return StatusCode(StatusCodes.Status201Created, response);
     }
@@ -84,7 +78,7 @@ public class TarefasController : ControllerBase
             request.Descricao,
             request.Prioridade);
 
-        var response = await _mediator.Send(command, cancellationToken);
+        var response = await mediator.Send(command, cancellationToken);
 
         return Ok(response);
     }
@@ -97,7 +91,7 @@ public class TarefasController : ControllerBase
     {
         var command = new IniciarTarefaCommand(id);
 
-        var response = await _mediator.Send(command, cancellationToken);
+        var response = await mediator.Send(command, cancellationToken);
 
         return Ok(response);
     }
@@ -110,7 +104,7 @@ public class TarefasController : ControllerBase
     {
         var command = new ConcluirTarefaCommand(id);
 
-        var response = await _mediator.Send(command, cancellationToken);
+        var response = await mediator.Send(command, cancellationToken);
 
         return Ok(response);
     }
@@ -123,7 +117,7 @@ public class TarefasController : ControllerBase
     {
         var command = new CancelarTarefaCommand(id);
 
-        var response = await _mediator.Send(command, cancellationToken);
+        var response = await mediator.Send(command, cancellationToken);
 
         return Ok(response);
     }
@@ -139,7 +133,7 @@ public class TarefasController : ControllerBase
             id,
             request.UsuarioId);
 
-        var response = await _mediator.Send(command, cancellationToken);
+        var response = await mediator.Send(command, cancellationToken);
 
         return Ok(response);
     }

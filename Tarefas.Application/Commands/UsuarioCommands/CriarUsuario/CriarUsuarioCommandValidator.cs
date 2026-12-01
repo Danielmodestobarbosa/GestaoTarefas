@@ -1,8 +1,7 @@
 ﻿
 using FluentValidation;
-using Tarefas.Application.Commands.UsuarioCommands.CriarUsuario;
 
-namespace Tarefas.Application.Validators.Usuario;
+namespace Tarefas.Application.Commands.UsuarioCommands.CriarUsuario;
 
 public sealed class CriarUsuarioCommandValidator
     : AbstractValidator<CriarUsuarioCommand>

@@ -6,20 +6,14 @@ using Tarefas.Infrastructure.Persistence;
 
 namespace Tarefas.Infrastructure.Repositories;
 
-public sealed class TarefaRepository : ITarefaRepository
+public sealed class TarefaRepository(
+    TarefasDbContext context) : ITarefaRepository
 {
-    private readonly TarefasDbContext _context;
-
-    public TarefaRepository(TarefasDbContext context)
-    {
-        _context = context;
-    }
-
     public async Task<Tarefa?> ObterTarefaPorIdAsync(
         Guid tarefaId,
         CancellationToken cancellationToken = default)
     {
-        return await _context.Tarefas
+        return await context.Tarefas
             .FirstOrDefaultAsync(
                 t => t.Id == tarefaId,
                 cancellationToken);
@@ -29,7 +23,6 @@ public sealed class TarefaRepository : ITarefaRepository
         Tarefa tarefa,
         CancellationToken cancellationToken = default)
     {
-        await _context.Tarefas.AddAsync(tarefa, cancellationToken);
+        await context.Tarefas.AddAsync(tarefa, cancellationToken);
     }
-
 }

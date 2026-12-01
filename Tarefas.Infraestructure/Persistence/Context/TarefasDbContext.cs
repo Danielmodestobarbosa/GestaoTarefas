@@ -7,20 +7,12 @@ using Tarefas.Domain.Usuarios.Entities;
 
 namespace Tarefas.Infrastructure.Persistence;
 
-public sealed class TarefasDbContext : DbContext
+public sealed class TarefasDbContext(
+    DbContextOptions<TarefasDbContext> options,
+    IDomainEventDispatcher dispatcher) : DbContext(options)
 {
     public DbSet<Tarefa> Tarefas => Set<Tarefa>();
     public DbSet<Usuario> Usuarios => Set<Usuario>();
-
-    private readonly IDomainEventDispatcher _dispatcher;
-
-    public TarefasDbContext(
-        DbContextOptions<TarefasDbContext> options,
-        IDomainEventDispatcher dispatcher)
-        : base(options)
-    {
-        _dispatcher = dispatcher;
-    }
 
     public override async Task<int> SaveChangesAsync(
         CancellationToken ct = default)
@@ -41,7 +33,7 @@ public sealed class TarefasDbContext : DbContext
 
         // 4. Despacha os eventos somente após salvar com sucesso.
         if (eventos.Any())
-            await _dispatcher.DispatchAsync(eventos, ct);
+            await dispatcher.DispatchAsync(eventos, ct);
 
         return result;
     }

@@ -23,14 +23,8 @@ namespace Tarefas.Api.Controllers;
 [ApiController]
 [Route("api/usuarios")]
 [Authorize]
-public class UsuariosController : ControllerBase
+public class UsuariosController(IMediator mediator) : ControllerBase
 {
-    private readonly IMediator _mediator;
-
-    public UsuariosController(IMediator mediator)
-    {
-        _mediator = mediator;
-    }
 
     [HttpGet("{id:guid}")]
     [EndpointSummary("Obtém um usuário cadastrado pelo seu Id")]
@@ -40,7 +34,7 @@ public class UsuariosController : ControllerBase
     {
         var query = new ObterUsuarioPorIdQuery(id);
 
-        var response = await _mediator.Send(query, cancellationToken);
+        var response = await mediator.Send(query, cancellationToken);
 
         if (response is null)
             return NotFound();
@@ -55,7 +49,7 @@ public class UsuariosController : ControllerBase
     {
         var query = new ObterUsuariosQuery();
 
-        var response = await _mediator.Send(query, cancellationToken);
+        var response = await mediator.Send(query, cancellationToken);
 
         return Ok(response);
     }
@@ -68,7 +62,7 @@ public class UsuariosController : ControllerBase
     {
         var query = new ObterUsuarioExternoQuery(usuarioId);
 
-        var response = await _mediator.Send(query, cancellationToken);
+        var response = await mediator.Send(query, cancellationToken);
 
         if (response is null)
             return NotFound();
@@ -88,7 +82,7 @@ public class UsuariosController : ControllerBase
             new Email(request.Email),
             request.Senha);
 
-        var response = await _mediator.Send(command, cancellationToken);
+        var response = await mediator.Send(command, cancellationToken);
 
         return StatusCode(StatusCodes.Status201Created, response);
     }
@@ -105,7 +99,7 @@ public class UsuariosController : ControllerBase
             new NomeUsuario(request.Nome),
             new Email(request.Email));
 
-        var response = await _mediator.Send(command, cancellationToken);
+        var response = await mediator.Send(command, cancellationToken);
 
         return Ok(response);
     }
@@ -118,7 +112,7 @@ public class UsuariosController : ControllerBase
     {
         var command = new AtivarUsuarioCommand(id);
 
-        var response = await _mediator.Send(command, cancellationToken);
+        var response = await mediator.Send(command, cancellationToken);
 
         return Ok(response);
     }
@@ -132,7 +126,7 @@ public class UsuariosController : ControllerBase
     {
         var command = new DesativarUsuarioCommand(id);
 
-        var response = await _mediator.Send(command, cancellationToken);
+        var response = await mediator.Send(command, cancellationToken);
 
         return Ok(response);
     }
@@ -148,7 +142,7 @@ public class UsuariosController : ControllerBase
             new Email(request.Email),
             request.Senha);
 
-        var response = await _mediator.Send(
+        var response = await mediator.Send(
             command,
             cancellationToken);
 

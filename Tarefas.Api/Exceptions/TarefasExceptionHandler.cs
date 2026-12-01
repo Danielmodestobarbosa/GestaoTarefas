@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Diagnostics;
+﻿
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 using Tarefas.Application.Exceptions;
@@ -6,22 +7,14 @@ using Tarefas.Domain.Common.Eexceptions;
 
 namespace Tarefas.Api.Exceptions;
 
-public sealed class TarefasExceptionHandler : IExceptionHandler
+public sealed class TarefasExceptionHandler(
+    ILogger<TarefasExceptionHandler> logger) : IExceptionHandler
 {
-    private readonly ILogger<TarefasExceptionHandler> _logger;
-
-    public TarefasExceptionHandler(
-        ILogger<TarefasExceptionHandler> logger)
-    {
-        _logger = logger;
-    }
-
     public async ValueTask<bool> TryHandleAsync(
         HttpContext httpContext,
         Exception exception,
         CancellationToken cancellationToken)
     {
-
         var (status, titulo) = exception switch
         {
             ValidationException =>
@@ -48,14 +41,14 @@ public sealed class TarefasExceptionHandler : IExceptionHandler
 
         if (status == 500)
         {
-            _logger.LogError(
+            logger.LogError(
                 exception,
                 "Erro inesperado: {Mensagem}",
                 exception.Message);
         }
         else
         {
-            _logger.LogWarning(
+            logger.LogWarning(
                 "Exceção tratada [{Status}]: {Mensagem}",
                 status,
                 exception.Message);
@@ -81,3 +74,4 @@ public sealed class TarefasExceptionHandler : IExceptionHandler
         return true;
     }
 }
+

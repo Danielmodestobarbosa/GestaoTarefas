@@ -1,8 +1,7 @@
 ﻿
 using FluentValidation;
-using Tarefas.Application.Commands.TarefaCommands.CriarTarefa;
 
-namespace Tarefas.Application.Validators.Tarefa;
+namespace Tarefas.Application.Commands.TarefaCommands.CriarTarefa;
 
 public sealed class CriarTarefaCommandValidator
     : AbstractValidator<CriarTarefaCommand>

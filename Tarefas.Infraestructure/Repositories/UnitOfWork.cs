@@ -1,21 +1,14 @@
-﻿using Microsoft.EntityFrameworkCore.Storage;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
+using Microsoft.EntityFrameworkCore.Storage;
 using Tarefas.Application.Abstractions.Persistence;
 using Tarefas.Infrastructure.Persistence;
 
 namespace Tarefas.Infrastructure.Repositories;
 
-public sealed class UnitOfWork : IUnitOfWork, IAsyncDisposable
+public sealed class UnitOfWork(
+    TarefasDbContext context) : IUnitOfWork, IAsyncDisposable
 {
-    private readonly TarefasDbContext _context;
     private IDbContextTransaction? _transaction;
-
-    public UnitOfWork(TarefasDbContext context)
-    {
-        _context = context;
-    }
 
     public async Task BeginTransactionAsync(
         CancellationToken cancellationToken = default)
@@ -24,20 +17,20 @@ public sealed class UnitOfWork : IUnitOfWork, IAsyncDisposable
             throw new InvalidOperationException(
                 "Já existe uma transação em andamento.");
 
-        if(_context.Database.CurrentTransaction is not null)
-        throw new InvalidOperationException(
-            "O DbContext já participa de uma transação.");
+        if (context.Database.CurrentTransaction is not null)
+            throw new InvalidOperationException(
+                "O DbContext já participa de uma transação.");
 
-        _transaction = await _context.Database
+        _transaction = await context.Database
             .BeginTransactionAsync(cancellationToken);
     }
 
     public async Task<int> CommitAsync(
-    CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default)
     {
         if (_transaction is null)
         {
-            return await _context.SaveChangesAsync(
+            return await context.SaveChangesAsync(
                 cancellationToken);
         }
 
@@ -45,7 +38,7 @@ public sealed class UnitOfWork : IUnitOfWork, IAsyncDisposable
 
         try
         {
-            var result = await _context.SaveChangesAsync(
+            var result = await context.SaveChangesAsync(
                 cancellationToken);
 
             await transaction.CommitAsync(cancellationToken);
@@ -78,7 +71,7 @@ public sealed class UnitOfWork : IUnitOfWork, IAsyncDisposable
     }
 
     public async Task RollBackAsync(
-    CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default)
     {
         var transaction = _transaction;
 
@@ -117,4 +110,5 @@ public sealed class UnitOfWork : IUnitOfWork, IAsyncDisposable
         }
     }
 }
+
 

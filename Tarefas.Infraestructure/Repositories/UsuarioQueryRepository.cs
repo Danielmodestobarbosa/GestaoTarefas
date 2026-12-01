@@ -2,24 +2,18 @@
 using Tarefas.Application.Abstractions.Persistence;
 using Tarefas.Application.Common.Pagination;
 using Tarefas.Application.Queries.Usuarios.DTOs;
-using Tarefas.Infrastructure.Persistence;
 
 namespace Tarefas.Infrastructure.Persistence.Repositories;
 
-public sealed class UsuarioQueryRepository : IUsuarioQueryRepository
+public sealed class UsuarioQueryRepository(
+    TarefasDbContext context) : IUsuarioQueryRepository
 {
-    private readonly TarefasDbContext _context;
-
-    public UsuarioQueryRepository(TarefasDbContext context)
-    {
-        _context = context;
-    }
 
     public async Task<ObterUsuarioPorIdResultDto?> ObterPorIdAsync(
         Guid usuarioId,
         CancellationToken cancellationToken = default)
     {
-        var usuario = await _context.Usuarios
+        var usuario = await context.Usuarios
             .AsNoTracking()
             .FirstOrDefaultAsync(
                 u => u.Id == usuarioId,
@@ -43,7 +37,7 @@ public sealed class UsuarioQueryRepository : IUsuarioQueryRepository
         pageNumber = Math.Max(pageNumber, 1);
         pageSize = Math.Clamp(pageSize, 1, 100);
 
-        var query = _context.Usuarios
+        var query = context.Usuarios
             .AsNoTracking();
 
         var totalCount = await query.CountAsync(cancellationToken);
@@ -66,5 +60,4 @@ public sealed class UsuarioQueryRepository : IUsuarioQueryRepository
             pageSize,
             totalCount);
     }
-
 }

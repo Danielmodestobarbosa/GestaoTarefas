@@ -7,20 +7,14 @@ using Tarefas.Infrastructure.Persistence;
 
 namespace Tarefas.Infrastructure.Repositories;
 
-public sealed class TarefaQueryRepository : ITarefaQueryRepository
+public sealed class TarefaQueryRepository(
+    TarefasDbContext context) : ITarefaQueryRepository
 {
-    private readonly TarefasDbContext _context;
-
-    public TarefaQueryRepository(TarefasDbContext context)
-    {
-        _context = context;
-    }
-
     public async Task<ObterTarefaPorIdResultDto?> ObterPorIdAsync(
         Guid tarefaId,
         CancellationToken ct = default)
     {
-        return await _context.Tarefas
+        return await context.Tarefas
             .AsNoTracking()
             .Where(t => t.Id == tarefaId)
             .Select(t => new ObterTarefaPorIdResultDto
@@ -44,7 +38,7 @@ public sealed class TarefaQueryRepository : ITarefaQueryRepository
         pageSize = Math.Clamp(pageSize, 1, 100);
 
         // Monta a consulta sem executar no banco
-        var query = _context.Tarefas
+        var query = context.Tarefas
             .AsNoTracking()
             .Select(t => new TarefaResumoDto
             {
