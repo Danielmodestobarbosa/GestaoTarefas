@@ -9,12 +9,18 @@ public sealed class CriarUsuarioCommandValidator
     public CriarUsuarioCommandValidator()
     {
         RuleFor(x => x.Nome)
-            .NotNull()
-            .WithMessage("O nome do usuário é obrigatório.");
+            .NotEmpty()
+            .WithMessage("O nome do usuário é obrigatório.")
+            .MinimumLength(3)
+            .WithMessage("O nome do usuário deve possuir no mínimo 3 caracteres.")
+            .MaximumLength(100)
+            .WithMessage("O nome do usuário deve possuir no máximo 100 caracteres.");
 
         RuleFor(x => x.Email)
-            .NotNull()
-            .WithMessage("O e-mail do usuário é obrigatório.");
+            .NotEmpty()
+            .WithMessage("O e-mail do usuário é obrigatório.")
+            .EmailAddress()
+            .WithMessage("O e-mail informado é inválido.");
 
         RuleFor(x => x.Senha)
             .NotEmpty()

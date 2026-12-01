@@ -1,4 +1,5 @@
 ﻿
+using FluentValidation;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using Tarefas.Application.Behaviors;
@@ -16,6 +17,10 @@ public static class ApplicationExtensions
         services.AddMediatR(cfg =>
             cfg.RegisterServicesFromAssembly(
                 typeof(CriarTarefaCommandHandler).Assembly));
+
+        // Registro automático dos Validators.
+        services.AddValidatorsFromAssembly(
+            typeof(CriarTarefaCommand).Assembly);
 
         // Registro das dependências de integração.
         services.AddScoped<UsuarioAcl>();

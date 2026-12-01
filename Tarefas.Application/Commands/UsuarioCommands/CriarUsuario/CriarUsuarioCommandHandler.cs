@@ -2,6 +2,7 @@
 using Tarefas.Application.Abstractions.Persistence;
 using Tarefas.Application.Abstractions.Security;
 using Tarefas.Domain.Usuarios.Entities;
+using Tarefas.Domain.Usuarios.ValueObjects;
 
 namespace Tarefas.Application.Commands.UsuarioCommands.CriarUsuario;
 
@@ -15,9 +16,10 @@ public sealed class CriarUsuarioCommandHandler(
         CriarUsuarioCommand request,
         CancellationToken cancellationToken = default)
     {
-        var usuario = new Usuario(
-            request.Nome,
-            request.Email);
+        var nome = new NomeUsuario(request.Nome);
+        var email = new Email(request.Email);
+
+        var usuario = new Usuario(nome, email);
 
         var passwordHash = passwordHasher.HashPassword(request.Senha);
 

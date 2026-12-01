@@ -101,8 +101,8 @@ public sealed class CriarUsuarioCommandValidatorTests
     private static CriarUsuarioCommand CriarCommand(string? senha)
     {
         return new CriarUsuarioCommand(
-            new NomeUsuario("Daniel Modesto"),
-            new Email("daniel@hotmail.com"),
+            "Daniel Modesto",
+            "daniel@hotmail.com",
             senha!);
     }
 }

@@ -18,8 +18,8 @@ public sealed class CriarUsuarioCommandHandlerTests
     public async Task HandleAsync_DeveCriarUsuario_QuandoCommandForValido()
     {
         // Arrange
-        var nome = new NomeUsuario("Daniel Modesto");
-        var email = new Email("daniel@hotmail.com");
+        const string nome = "Daniel Modesto";
+        const string email = "daniel@hotmail.com";
         const string senha = "Senha@123";
 
         var command = new CriarUsuarioCommand(nome, email, senha);
@@ -39,8 +39,8 @@ public sealed class CriarUsuarioCommandHandlerTests
         // Assert
         resultado.Should().NotBeNull();
         resultado.UsuarioId.Should().NotBeEmpty();
-        resultado.Nome.Should().Be(nome);
-        resultado.Email.Should().Be(email);
+        resultado.Nome.Should().Be(new NomeUsuario(nome));
+        resultado.Email.Should().Be(new Email(email));
         resultado.Status.Should().Be(StatusUsuario.Ativo);
 
         repositorio.UsuarioAdicionado.Should().NotBeNull();
@@ -61,8 +61,8 @@ public sealed class CriarUsuarioCommandHandlerTests
     public async Task HandleAsync_DeveUtilizarSenhaDoCommandParaGerarHash()
     {
         // Arrange
-        var nome = new NomeUsuario("Daniel Modesto");
-        var email = new Email("daniel@hotmail.com");
+        const string nome = "Daniel Modesto";
+        const string email = "daniel@hotmail.com";
         const string senha = "Senha@123";
 
         var command = new CriarUsuarioCommand(nome, email, senha);
@@ -92,8 +92,8 @@ public sealed class CriarUsuarioCommandHandlerTests
     public async Task HandleAsync_DeveAdicionarUsuarioApenasUmaVez()
     {
         // Arrange
-        var nome = new NomeUsuario("Daniel Modesto");
-        var email = new Email("daniel@hotmail.com");
+        const string nome = "Daniel Modesto";
+        const string email = "daniel@hotmail.com";
         const string senha = "Senha@123";
 
         var command = new CriarUsuarioCommand(nome, email, senha);
@@ -120,8 +120,8 @@ public sealed class CriarUsuarioCommandHandlerTests
     public async Task HandleAsync_DeveRepassarCancellationToken()
     {
         // Arrange
-        var nome = new NomeUsuario("Daniel Modesto");
-        var email = new Email("daniel@hotmail.com");
+        const string nome = "Daniel Modesto";
+        const string email = "daniel@hotmail.com";
         const string senha = "Senha@123";
 
         var command = new CriarUsuarioCommand(nome, email, senha);
@@ -150,8 +150,8 @@ public sealed class CriarUsuarioCommandHandlerTests
     public async Task HandleAsync_DeveAdicionarMesmoUsuarioRetornado()
     {
         // Arrange
-        var nome = new NomeUsuario("Daniel Modesto");
-        var email = new Email("daniel@hotmail.com");
+        const string nome = "Daniel Modesto";
+        const string email = "daniel@hotmail.com";
         const string senha = "Senha@123";
 
         var command = new CriarUsuarioCommand(nome, email, senha);
@@ -182,8 +182,8 @@ public sealed class CriarUsuarioCommandHandlerTests
     public async Task HandleAsync_DeveLancarExcecao_QuandoFalharAoAdicionar()
     {
         // Arrange
-        var nome = new NomeUsuario("Daniel Modesto");
-        var email = new Email("daniel@hotmail.com");
+        const string nome = "Daniel Modesto";
+        const string email = "daniel@hotmail.com";
         const string senha = "Senha@123";
 
         var command = new CriarUsuarioCommand(nome, email, senha);
@@ -217,8 +217,8 @@ public sealed class CriarUsuarioCommandHandlerTests
     public async Task HandleAsync_DevePreservarDadosDoCommand()
     {
         // Arrange
-        var nome = new NomeUsuario("Daniel Modesto");
-        var email = new Email("daniel@hotmail.com");
+        const string nome = "Daniel Modesto";
+        const string email = "daniel@hotmail.com";
         const string senha = "Senha@123";
 
         var command = new CriarUsuarioCommand(nome, email, senha);
@@ -236,11 +236,11 @@ public sealed class CriarUsuarioCommandHandlerTests
         var resultado = await handler.Handle(command);
 
         // Assert
-        resultado.Nome.Should().Be(nome);
-        resultado.Email.Should().Be(email);
+        resultado.Nome.Should().Be(new NomeUsuario(nome));
+        resultado.Email.Should().Be(new Email(email));
 
-        repositorio.UsuarioAdicionado!.Nome.Should().Be(nome);
-        repositorio.UsuarioAdicionado.Email.Should().Be(email);
+        repositorio.UsuarioAdicionado!.Nome.Should().Be(new NomeUsuario(nome));
+        repositorio.UsuarioAdicionado.Email.Should().Be(new Email(email));
         unitOfWork.QuantidadeDeCommits.Should().Be(1);
     }
 
@@ -249,8 +249,8 @@ public sealed class CriarUsuarioCommandHandlerTests
     public async Task HandleAsync_DeveCriarUsuarioComStatusAtivo()
     {
         // Arrange
-        var nome = new NomeUsuario("Daniel Modesto");
-        var email = new Email("daniel@hotmail.com");
+        const string nome = "Daniel Modesto";
+        const string email = "daniel@hotmail.com";
         const string senha = "Senha@123";
 
         var command = new CriarUsuarioCommand(nome, email, senha);
@@ -278,8 +278,8 @@ public sealed class CriarUsuarioCommandHandlerTests
     public async Task HandleAsync_DeveGerarIdentificadorValido()
     {
         // Arrange
-        var nome = new NomeUsuario("Daniel Modesto");
-        var email = new Email("daniel@hotmail.com");
+        const string nome = "Daniel Modesto";
+        const string email = "daniel@hotmail.com";
         const string senha = "Senha@123";
 
         var command = new CriarUsuarioCommand(nome, email, senha);
@@ -307,8 +307,8 @@ public sealed class CriarUsuarioCommandHandlerTests
     public async Task HandleAsync_NaoDeveRetornarResultado_QuandoFalharAoAdicionar()
     {
         // Arrange
-        var nome = new NomeUsuario("Daniel Modesto");
-        var email = new Email("daniel@hotmail.com");
+        const string nome = "Daniel Modesto";
+        const string email = "daniel@hotmail.com";
         const string senha = "Senha@123";
 
         var command = new CriarUsuarioCommand(nome, email, senha);
@@ -339,8 +339,8 @@ public sealed class CriarUsuarioCommandHandlerTests
     public async Task HandleAsync_DeveGerarHashAntesDeAdicionarUsuario()
     {
         // Arrange
-        var nome = new NomeUsuario("Daniel Modesto");
-        var email = new Email("daniel@hotmail.com");
+        const string nome = "Daniel Modesto";
+        const string email = "daniel@hotmail.com";
         const string senha = "Senha@123";
 
         var command = new CriarUsuarioCommand(nome, email, senha);

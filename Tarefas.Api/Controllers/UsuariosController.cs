@@ -1,5 +1,4 @@
 ﻿
-
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
@@ -78,8 +77,8 @@ public class UsuariosController(IMediator mediator) : ControllerBase
         CancellationToken cancellationToken)
     {
         var command = new CriarUsuarioCommand(
-            new NomeUsuario(request.Nome),
-            new Email(request.Email),
+            request.Nome,
+            request.Email,
             request.Senha);
 
         var response = await mediator.Send(command, cancellationToken);
