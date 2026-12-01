@@ -4,25 +4,16 @@ using Tarefas.Application.Exceptions;
 
 namespace Tarefas.Application.Commands.TarefaCommands.IniciarTarefa;
 
-public sealed class IniciarTarefaCommandHandler
+public sealed class IniciarTarefaCommandHandler(
+    ITarefaRepository tarefaRepository,
+    IUnitOfWork unitOfWork)
     : IRequestHandler<IniciarTarefaCommand, IniciarTarefaResultDto>
 {
-    private readonly ITarefaRepository _tarefaRepository;
-    private readonly IUnitOfWork _unitOfWork;
-
-    public IniciarTarefaCommandHandler(
-        ITarefaRepository tarefaRepository, 
-        IUnitOfWork unitOfWork)
-    {
-        _tarefaRepository = tarefaRepository;
-        _unitOfWork = unitOfWork;
-    }
-
     public async Task<IniciarTarefaResultDto> Handle(
         IniciarTarefaCommand request,
         CancellationToken cancellationToken)
     {
-        var tarefa = await _tarefaRepository.ObterTarefaPorIdAsync(
+        var tarefa = await tarefaRepository.ObterTarefaPorIdAsync(
             request.TarefaId,
             cancellationToken);
 
@@ -34,7 +25,7 @@ public sealed class IniciarTarefaCommandHandler
 
         tarefa.Iniciar();
 
-        await _unitOfWork.CommitAsync(cancellationToken);
+        await unitOfWork.CommitAsync(cancellationToken);
 
         return new IniciarTarefaResultDto(
             tarefa.Id,

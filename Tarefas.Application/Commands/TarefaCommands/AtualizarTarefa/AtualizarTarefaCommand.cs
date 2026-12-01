@@ -3,26 +3,10 @@ using Tarefas.Domain.Tarefas.Enums;
 
 namespace Tarefas.Application.Commands.TarefaCommands.AtualizarTarefa;
 
-public sealed class AtualizarTarefaCommand : IRequest<AtualizarTarefaResultDto>
-{
-    public Guid TarefaId { get; }
-    public string Titulo { get; }
-    public string Descricao { get; }
-    public PrioridadeTarefa Prioridade { get; }
-
-    public AtualizarTarefaCommand(
-        Guid tarefaId,
-        string titulo, 
-        string descricao, 
-        PrioridadeTarefa prioridade)
-    {
-        if (tarefaId == Guid.Empty)
-            throw new ArgumentException("TarefaId inválida", nameof(tarefaId));
-
-        TarefaId = tarefaId;
-        Titulo = titulo;
-        Descricao = descricao;
-        Prioridade = prioridade;
-    }
-}
+public sealed record AtualizarTarefaCommand(
+    Guid TarefaId,
+    string Titulo,
+    string Descricao,
+    PrioridadeTarefa Prioridade
+) : IRequest<AtualizarTarefaResultDto>;
 

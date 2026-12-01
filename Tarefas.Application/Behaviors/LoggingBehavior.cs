@@ -5,18 +5,11 @@ using System.Diagnostics;
 
 namespace Tarefas.Application.Behaviors;
 
-public sealed class LoggingBehavior<TRequest, TResponse>
+public sealed class LoggingBehavior<TRequest, TResponse>(
+    ILogger<LoggingBehavior<TRequest, TResponse>> logger)
     : IPipelineBehavior<TRequest, TResponse>
     where TRequest : notnull
 {
-    private readonly ILogger<LoggingBehavior<TRequest, TResponse>> _logger;
-
-    public LoggingBehavior(
-        ILogger<LoggingBehavior<TRequest, TResponse>> logger)
-    {
-        _logger = logger;
-    }
-
     public async Task<TResponse> Handle(
         TRequest request,
         RequestHandlerDelegate<TResponse> next,
@@ -25,7 +18,7 @@ public sealed class LoggingBehavior<TRequest, TResponse>
         var operation = typeof(TRequest).Name;
         var started = Stopwatch.GetTimestamp();
 
-        _logger.LogInformation(
+        logger.LogInformation(
             "Iniciando operação {Operation}",
             operation);
 
@@ -35,7 +28,7 @@ public sealed class LoggingBehavior<TRequest, TResponse>
 
             var elapsed = Stopwatch.GetElapsedTime(started);
 
-            _logger.LogInformation(
+            logger.LogInformation(
                 "Operação {Operation} concluída em {ElapsedMilliseconds} ms",
                 operation,
                 elapsed.TotalMilliseconds);
@@ -46,7 +39,7 @@ public sealed class LoggingBehavior<TRequest, TResponse>
         {
             var elapsed = Stopwatch.GetElapsedTime(started);
 
-            _logger.LogWarning(
+            logger.LogWarning(
                 "Operação {Operation} cancelada após {ElapsedMilliseconds} ms",
                 operation,
                 elapsed.TotalMilliseconds);
@@ -57,7 +50,7 @@ public sealed class LoggingBehavior<TRequest, TResponse>
         {
             var elapsed = Stopwatch.GetElapsedTime(started);
 
-            _logger.LogError(
+            logger.LogError(
                 exception,
                 "Erro na operação {Operation} após {ElapsedMilliseconds} ms",
                 operation,

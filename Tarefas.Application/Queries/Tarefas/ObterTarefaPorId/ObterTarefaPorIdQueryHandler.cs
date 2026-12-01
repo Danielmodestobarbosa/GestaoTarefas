@@ -5,22 +5,15 @@ using Tarefas.Application.Queries.Tarefas.DTOs;
 
 namespace Tarefas.Application.Queries.Tarefas.ObterTarefaPorIdQuery;
 
-public sealed class ObterTarefaPorIdQueryHandler
+public sealed class ObterTarefaPorIdQueryHandler(
+    ITarefaQueryRepository queryRepo)
     : IRequestHandler<ObterTarefaPorIdQuery, ObterTarefaPorIdResultDto?>
 {
-    private readonly ITarefaQueryRepository _queryRepo;
-
-    public ObterTarefaPorIdQueryHandler(
-        ITarefaQueryRepository queryRepo)
-    {
-        _queryRepo = queryRepo;
-    }
-
     public Task<ObterTarefaPorIdResultDto?> Handle(
         ObterTarefaPorIdQuery request,
         CancellationToken cancellationToken)
     {
-        return _queryRepo.ObterPorIdAsync(
+        return queryRepo.ObterPorIdAsync(
             request.TarefaId,
             cancellationToken);
     }

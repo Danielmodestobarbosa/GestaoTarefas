@@ -4,17 +4,11 @@ using System.Diagnostics;
 
 namespace Tarefas.Application.Behaviors;
 
-public sealed class MetricsBehavior<TRequest, TResponse>
+public sealed class MetricsBehavior<TRequest, TResponse>(
+    ApplicationMetrics metrics)
     : IPipelineBehavior<TRequest, TResponse>
     where TRequest : notnull
 {
-    private readonly ApplicationMetrics _metrics;
-
-    public MetricsBehavior(ApplicationMetrics metrics)
-    {
-        _metrics = metrics;
-    }
-
     public async Task<TResponse> Handle(
         TRequest request,
         RequestHandlerDelegate<TResponse> next,
@@ -38,7 +32,7 @@ public sealed class MetricsBehavior<TRequest, TResponse>
         {
             var elapsed = Stopwatch.GetElapsedTime(started);
 
-            _metrics.RecordRequest(
+            metrics.RecordRequest(
                 operation,
                 elapsed.TotalMilliseconds,
                 succeeded);

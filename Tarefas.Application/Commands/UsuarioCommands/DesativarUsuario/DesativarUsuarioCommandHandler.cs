@@ -4,25 +4,16 @@ using Tarefas.Application.Exceptions;
 
 namespace Tarefas.Application.Commands.UsuarioCommands.DesativarUsuario;
 
-public sealed class DesativarUsuarioCommandHandler 
+public sealed class DesativarUsuarioCommandHandler(
+    IUsuarioRepository usuarioRepository,
+    IUnitOfWork unitOfWork)
     : IRequestHandler<DesativarUsuarioCommand, DesativarUsuarioResultDto>
 {
-    private readonly IUsuarioRepository _usuarioRepository;
-    private readonly IUnitOfWork _unitOfWork;
-
-    public DesativarUsuarioCommandHandler(
-        IUsuarioRepository usuarioRepository, 
-        IUnitOfWork unitOfWork)
-    {
-        _usuarioRepository = usuarioRepository;
-        _unitOfWork = unitOfWork;
-    }
-
     public async Task<DesativarUsuarioResultDto> Handle (
         DesativarUsuarioCommand request, 
         CancellationToken cancellationToken = default)
     {
-        var usuario = await _usuarioRepository.ObterUsuarioPorIdAsync(
+        var usuario = await usuarioRepository.ObterUsuarioPorIdAsync(
             request.UsuarioId,
             cancellationToken);
 
@@ -34,14 +25,13 @@ public sealed class DesativarUsuarioCommandHandler
 
         usuario.DesativarPerfil();
 
-        await _unitOfWork.CommitAsync(cancellationToken);
+        await unitOfWork.CommitAsync(cancellationToken);
 
         return new DesativarUsuarioResultDto(
             usuario.Id,
             usuario.Nome,
             usuario.Email,
             usuario.Status);
-
     }
 }
 

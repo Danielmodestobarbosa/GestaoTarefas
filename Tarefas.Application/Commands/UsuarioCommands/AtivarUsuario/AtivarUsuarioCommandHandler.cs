@@ -4,25 +4,16 @@ using Tarefas.Application.Exceptions;
 
 namespace Tarefas.Application.Commands.UsuarioCommands.AtivarUsuario;
 
-public sealed class AtivarUsuarioCommandHandler 
+public sealed class AtivarUsuarioCommandHandler(
+    IUsuarioRepository usuarioRepository, 
+    IUnitOfWork unitOfWork)
     : IRequestHandler<AtivarUsuarioCommand, AtivarUsuarioResultDto>
 {
-    private readonly IUsuarioRepository _usuarioRepository;
-    private readonly IUnitOfWork _unitOfWork;
-
-    public AtivarUsuarioCommandHandler(
-        IUsuarioRepository usuarioRepository, 
-        IUnitOfWork unitOfWork)
-    {
-        _usuarioRepository = usuarioRepository;
-        _unitOfWork = unitOfWork;
-    }
-
     public async Task<AtivarUsuarioResultDto> Handle (
         AtivarUsuarioCommand request, 
         CancellationToken cancellationToken)
     {
-        var usuario = await _usuarioRepository.ObterUsuarioPorIdAsync(
+        var usuario = await usuarioRepository.ObterUsuarioPorIdAsync(
             request.UsuarioId,
             cancellationToken);
 
@@ -34,7 +25,7 @@ public sealed class AtivarUsuarioCommandHandler
 
         usuario.AtivarUsuario();
 
-        await _unitOfWork.CommitAsync(cancellationToken);
+        await unitOfWork.CommitAsync(cancellationToken);
 
         return new AtivarUsuarioResultDto(
             usuario.Id,

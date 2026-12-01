@@ -5,40 +5,29 @@ using Tarefas.Domain.Usuarios.Entities;
 
 namespace Tarefas.Application.Commands.UsuarioCommands.CriarUsuario;
 
-public sealed class CriarUsuarioCommandHandler 
+public sealed class CriarUsuarioCommandHandler(
+    IUsuarioRepository usuarioRepository,
+    IUnitOfWork unitOfWork,
+    IPasswordHasher passwordHasher)
     : IRequestHandler<CriarUsuarioCommand, CriarUsuarioResultDto>
 {
-    private readonly IUsuarioRepository _usuarioRepository;
-    private readonly IUnitOfWork _unitOfWork;
-    private readonly IPasswordHasher _passwordHasher;
-
-    public CriarUsuarioCommandHandler(
-        IUsuarioRepository usuarioRepository, 
-        IUnitOfWork unitOfWork,
-        IPasswordHasher passwordHasher)
-    {
-        _usuarioRepository = usuarioRepository;
-        _unitOfWork = unitOfWork;
-        _passwordHasher = passwordHasher;
-    }
-
     public async Task<CriarUsuarioResultDto> Handle(
-        CriarUsuarioCommand request, 
+        CriarUsuarioCommand request,
         CancellationToken cancellationToken = default)
     {
         var usuario = new Usuario(
             request.Nome,
             request.Email);
 
-        var passwordHash = _passwordHasher.HashPassword(request.Senha);
+        var passwordHash = passwordHasher.HashPassword(request.Senha);
 
         usuario.DefinirSenha(passwordHash);
 
-        await _usuarioRepository.AdicionarAsync(
+        await usuarioRepository.AdicionarAsync(
             usuario,
             cancellationToken);
 
-        await _unitOfWork.CommitAsync(cancellationToken);
+        await unitOfWork.CommitAsync(cancellationToken);
 
         return new CriarUsuarioResultDto(
             usuario.Id,
@@ -47,4 +36,3 @@ public sealed class CriarUsuarioCommandHandler
             usuario.Status);
     }
 }
-

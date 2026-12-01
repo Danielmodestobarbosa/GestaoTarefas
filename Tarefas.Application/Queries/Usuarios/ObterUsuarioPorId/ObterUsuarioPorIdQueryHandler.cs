@@ -4,22 +4,15 @@ using Tarefas.Application.Queries.Usuarios.DTOs;
 
 namespace Tarefas.Application.Queries.Usuarios.ObterUsuarioPorId;
 
-public sealed class ObterUsuarioPorIdQueryHandler
+public sealed class ObterUsuarioPorIdQueryHandler(
+    IUsuarioQueryRepository usuarioQueryRepository)
     : IRequestHandler<ObterUsuarioPorIdQuery, ObterUsuarioPorIdResultDto?>
 {
-    private readonly IUsuarioQueryRepository _usuarioQueryRepository;
-
-    public ObterUsuarioPorIdQueryHandler(
-        IUsuarioQueryRepository usuarioQueryRepository)
-    {
-        _usuarioQueryRepository = usuarioQueryRepository;
-    }
-
-    public async Task<ObterUsuarioPorIdResultDto?> Handle(
+    public Task<ObterUsuarioPorIdResultDto?> Handle(
         ObterUsuarioPorIdQuery request,
         CancellationToken cancellationToken)
     {
-        return await _usuarioQueryRepository.ObterPorIdAsync(
+        return usuarioQueryRepository.ObterPorIdAsync(
             request.UsuarioId,
             cancellationToken);
     }

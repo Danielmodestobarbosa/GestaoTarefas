@@ -1,6 +1,7 @@
 ﻿
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
+using Tarefas.Application.Behaviors;
 using Tarefas.Application.Commands.TarefaCommands.CriarTarefa;
 using Tarefas.Domain.Integration.Usuarios;
 
@@ -18,6 +19,20 @@ public static class ApplicationExtensions
 
         // Registro das dependências de integração.
         services.AddScoped<UsuarioAcl>();
+
+        services.AddSingleton<ApplicationMetrics>();
+
+        services.AddTransient(
+            typeof(IPipelineBehavior<,>),
+            typeof(LoggingBehavior<,>));
+
+        services.AddTransient(
+            typeof(IPipelineBehavior<,>),
+            typeof(MetricsBehavior<,>));
+
+        services.AddTransient(
+            typeof(IPipelineBehavior<,>),
+            typeof(ValidationBehavior<,>));
 
         return services;
     }

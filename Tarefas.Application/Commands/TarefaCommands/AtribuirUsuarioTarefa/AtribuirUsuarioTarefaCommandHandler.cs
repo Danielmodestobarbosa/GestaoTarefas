@@ -5,28 +5,17 @@ using Tarefas.Domain.Usuarios.Enums;
 
 namespace Tarefas.Application.Commands.TarefaCommands.AtribuirUsuarioTarefa;
 
-public sealed class AtribuirUsuarioTarefaCommandHandler
+public sealed class AtribuirUsuarioTarefaCommandHandler(
+    ITarefaRepository tarefaRepository,
+    IUsuarioRepository usuarioRepository,
+    IUnitOfWork unitOfWork)
     : IRequestHandler<AtribuirUsuarioTarefaCommand, AtribuirUsuarioResultDto>
 {
-    private readonly ITarefaRepository _tarefaRepository;
-    private readonly IUsuarioRepository _usuarioRepository;
-    private readonly IUnitOfWork _unitOfWork;
-
-    public AtribuirUsuarioTarefaCommandHandler(
-        ITarefaRepository tarefaRepository,
-        IUsuarioRepository usuarioRepository,
-        IUnitOfWork unitOfWork)
-    {
-        _tarefaRepository = tarefaRepository;
-        _usuarioRepository = usuarioRepository;
-        _unitOfWork = unitOfWork;
-    }
-
     public async Task<AtribuirUsuarioResultDto> Handle(
         AtribuirUsuarioTarefaCommand request,
         CancellationToken cancellationToken)
     {
-        var tarefa = await _tarefaRepository.ObterTarefaPorIdAsync(
+        var tarefa = await tarefaRepository.ObterTarefaPorIdAsync(
             request.TarefaId,
             cancellationToken);
 
@@ -36,7 +25,7 @@ public sealed class AtribuirUsuarioTarefaCommandHandler
                 "Tarefa não encontrada");
         }
 
-        var usuario = await _usuarioRepository.ObterUsuarioPorIdAsync(
+        var usuario = await usuarioRepository.ObterUsuarioPorIdAsync(
             request.UsuarioId,
             cancellationToken);
 
@@ -54,7 +43,7 @@ public sealed class AtribuirUsuarioTarefaCommandHandler
 
         tarefa.AtribuirUsuario(usuario.Id);
 
-        await _unitOfWork.CommitAsync(cancellationToken);
+        await unitOfWork.CommitAsync(cancellationToken);
 
         return new AtribuirUsuarioResultDto(
             tarefa.Id,
