@@ -6,7 +6,7 @@ namespace Tarefas.Application.Commands.TarefaCommands.AtualizarTarefa;
 public sealed record AtualizarTarefaCommand(
     Guid TarefaId,
     string Titulo,
-    string Descricao,
+    string? Descricao,
     PrioridadeTarefa Prioridade
 ) : IRequest<AtualizarTarefaResultDto>;
 

@@ -17,7 +17,7 @@ public sealed class AutenticarUsuarioCommandHandler(
         CancellationToken cancellationToken)
     {
         var usuario = await usuarioRepository.ObterUsuarioPorEmailAsync(
-            request.Email.Endereco,
+            request.Email,
             cancellationToken);
 
         if (usuario is null ||

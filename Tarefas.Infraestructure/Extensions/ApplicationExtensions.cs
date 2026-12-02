@@ -4,7 +4,6 @@ using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using Tarefas.Application.Behaviors;
 using Tarefas.Application.Commands.TarefaCommands.CriarTarefa;
-using Tarefas.Domain.Integration.Usuarios;
 
 namespace Tarefas.Infrastructure.Extensions;
 
@@ -21,9 +20,6 @@ public static class ApplicationExtensions
         // Registro automático dos Validators.
         services.AddValidatorsFromAssembly(
             typeof(CriarTarefaCommand).Assembly);
-
-        // Registro das dependências de integração.
-        services.AddScoped<UsuarioAcl>();
 
         services.AddSingleton<ApplicationMetrics>();
 

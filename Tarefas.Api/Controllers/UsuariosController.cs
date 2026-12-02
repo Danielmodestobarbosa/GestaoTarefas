@@ -90,13 +90,13 @@ public class UsuariosController(IMediator mediator) : ControllerBase
     [EndpointSummary("Atualiza os dados de um usuário cadastrado.")]
     public async Task<IActionResult> AtualizarUsuario(
         [FromRoute] Guid id,
-        [FromBody] AtualizarUsuarioRequest request,
+        [FromBody] AtualizarUsuarioRequest request, 
         CancellationToken cancellationToken)
     {
         var command = new AtualizarUsuarioCommand(
             id,
-            new NomeUsuario(request.Nome),
-            new Email(request.Email));
+            request.Nome,
+            request.Email);
 
         var response = await mediator.Send(command, cancellationToken);
 
@@ -138,7 +138,7 @@ public class UsuariosController(IMediator mediator) : ControllerBase
         CancellationToken cancellationToken)
     {
         var command = new AutenticarUsuarioCommand(
-            new Email(request.Email),
+            request.Email,
             request.Senha);
 
         var response = await mediator.Send(

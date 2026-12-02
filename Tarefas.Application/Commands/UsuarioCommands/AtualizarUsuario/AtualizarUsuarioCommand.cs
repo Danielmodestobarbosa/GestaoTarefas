@@ -1,10 +1,9 @@
 ﻿using MediatR;
-using Tarefas.Domain.Usuarios.ValueObjects;
 
 namespace Tarefas.Application.Commands.UsuarioCommands.AtualizarUsuario;
 
 public sealed record AtualizarUsuarioCommand(
     Guid UsuarioId,
-    NomeUsuario Nome,
-    Email Email
+    string Nome,
+    string Email
 ) : IRequest<AtualizarUsuarioResultDto>;

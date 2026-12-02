@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using Tarefas.Application.Abstractions.Persistence;
 using Tarefas.Application.Exceptions;
+using Tarefas.Domain.Usuarios.ValueObjects;
 
 namespace Tarefas.Application.Commands.UsuarioCommands.AtualizarUsuario;
 
@@ -23,9 +24,10 @@ public sealed class AtualizarUsuarioCommandHandler(
                 "Usuario não encontrado");
         }
 
-        usuario.AtualizarPerfil(
-            request.Nome,
-            request.Email);
+        var nome = new NomeUsuario(request.Nome);
+        var email = new Email(request.Email);
+
+        usuario.AtualizarPerfil(nome, email);
 
         await unitOfWork.CommitAsync(cancellationToken);
 

@@ -1,7 +1,4 @@
-﻿
-
-using FluentAssertions;
-using Tarefas.Application.Abstractions.Security;
+﻿using FluentAssertions;
 using Tarefas.Application.Commands.UsuarioCommands.AutenticarUsuario;
 using Tarefas.Application.Tests.Commands.UsuarioCommands.CriarUsuario;
 using Tarefas.Domain.Usuarios.Entities;
@@ -40,7 +37,9 @@ public sealed class AutenticarUsuarioCommandHandlerTests
             passwordHasher,
             tokenService);
 
-        var command = new AutenticarUsuarioCommand(email, senha);
+        var command = new AutenticarUsuarioCommand(
+            email.Endereco,
+            senha);
 
         // Act
         var resultado = await handler.Handle(
@@ -73,7 +72,9 @@ public sealed class AutenticarUsuarioCommandHandlerTests
             passwordHasher,
             tokenService);
 
-        var command = new AutenticarUsuarioCommand(email, senha);
+        var command = new AutenticarUsuarioCommand(
+            email.Endereco,
+            senha);
 
         // Act
         Func<Task> act = async () => await handler.Handle(
@@ -117,7 +118,9 @@ public sealed class AutenticarUsuarioCommandHandlerTests
             passwordHasher,
             tokenService);
 
-        var command = new AutenticarUsuarioCommand(email, senha);
+        var command = new AutenticarUsuarioCommand(
+            email.Endereco,
+            senha);
 
         // Act
         Func<Task> act = async () => await handler.Handle(
@@ -161,7 +164,7 @@ public sealed class AutenticarUsuarioCommandHandlerTests
             tokenService);
 
         var command = new AutenticarUsuarioCommand(
-            email,
+            email.Endereco,
             senhaIncorreta);
 
         // Act
@@ -205,7 +208,9 @@ public sealed class AutenticarUsuarioCommandHandlerTests
             passwordHasher,
             tokenService);
 
-        var command = new AutenticarUsuarioCommand(email, senha);
+        var command = new AutenticarUsuarioCommand(
+            email.Endereco,
+            senha);
 
         // Act
         await handler.Handle(command, CancellationToken.None);
@@ -243,7 +248,9 @@ public sealed class AutenticarUsuarioCommandHandlerTests
             passwordHasher,
             tokenService);
 
-        var command = new AutenticarUsuarioCommand(email, senha);
+        var command = new AutenticarUsuarioCommand(
+            email.Endereco,
+            senha);
 
         using var cancellationTokenSource = new CancellationTokenSource();
         var cancellationToken = cancellationTokenSource.Token;
@@ -284,7 +291,9 @@ public sealed class AutenticarUsuarioCommandHandlerTests
             passwordHasher,
             tokenService);
 
-        var command = new AutenticarUsuarioCommand(email, senha);
+        var command = new AutenticarUsuarioCommand(
+            email.Endereco,
+            senha);
 
         // Act
         await handler.Handle(command, CancellationToken.None);

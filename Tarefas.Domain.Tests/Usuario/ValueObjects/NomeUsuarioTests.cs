@@ -85,7 +85,7 @@ public class NomeUsuarioTests
         var acao = () => new NomeUsuario(nome);
 
         //Assert
-        acao.Should().Throw<DomainException>().WithMessage("O nome deve possuir entre 3 e 100 caracteres");
+        acao.Should().Throw<DomainException>().WithMessage("O nome deve possuir entre 3 e 100 caracteres.");
     }
 
     [Fact(DisplayName = "Não deve criar nome com mais de 100 caracteres")]
@@ -98,7 +98,7 @@ public class NomeUsuarioTests
         var acao = () => new NomeUsuario(nome);
 
         //Assert
-        acao.Should().Throw<DomainException>().WithMessage("O nome deve possuir entre 3 e 100 caracteres");
+        acao.Should().Throw<DomainException>().WithMessage("O nome deve possuir entre 3 e 100 caracteres.");
     }
 
     [Fact(DisplayName = "Deve aceitar nome com exatamente 3 caracteres")]

@@ -20,7 +20,8 @@ public sealed class CriarUsuarioCommandValidator
             .NotEmpty()
             .WithMessage("O e-mail do usuário é obrigatório.")
             .EmailAddress()
-            .WithMessage("O e-mail informado é inválido.");
+            .WithMessage("O e-mail informado é inválido.")
+            .WithMessage("O e-mail deve possuir no máximo 254 caracteres."); ;
 
         RuleFor(x => x.Senha)
             .NotEmpty()

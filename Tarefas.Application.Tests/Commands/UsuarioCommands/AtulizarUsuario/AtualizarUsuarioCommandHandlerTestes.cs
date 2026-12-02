@@ -23,8 +23,8 @@ public sealed class AtualizarUsuarioCommandHandlerTestes
             new NomeUsuario("Daniel Modesto"),
             new Email("daniel@hotmail.com"));
 
-        var novoNome = new NomeUsuario("Daniel Barbosa");
-        var novoEmail = new Email("daniel.barbosa@hotmail.com");
+        var novoNome = "Daniel Barbosa";
+        var novoEmail = "daniel.barbosa@hotmail.com";
 
         var repositorio = new FakeUsuarioRepository(usuario);
         var unitOfWork = new FakeUnitOfWork();
@@ -68,8 +68,8 @@ public sealed class AtualizarUsuarioCommandHandlerTestes
 
         var command = new AtualizarUsuarioCommand(
             Guid.NewGuid(),
-            new NomeUsuario("Daniel Barbosa"),
-            new Email("daniel.barbosa@hotmail.com"));
+            "Daniel Barbosa",
+            "daniel.barbosa@hotmail.com");
 
         // Act
         var acao = async () => await handler.Handle(command);
@@ -103,8 +103,8 @@ public sealed class AtualizarUsuarioCommandHandlerTestes
 
         var command = new AtualizarUsuarioCommand(
             usuario.Id,
-            new NomeUsuario("Daniel Barbosa"),
-            new Email("daniel.barbosa@hotmail.com"));
+            "Daniel Barbosa",
+            "daniel.barbosa@hotmail.com");
 
         // Act
         var acao = async () => await handler.Handle(command);
@@ -138,8 +138,8 @@ public sealed class AtualizarUsuarioCommandHandlerTestes
 
         var command = new AtualizarUsuarioCommand(
             usuario.Id,
-            new NomeUsuario("Daniel Barbosa"),
-            new Email("daniel.barbosa@hotmail.com"));
+            "Daniel Barbosa",
+            "daniel.barbosa@hotmail.com");
 
         // Act
         var acao = async () => await handler.Handle(command);
@@ -172,8 +172,8 @@ public sealed class AtualizarUsuarioCommandHandlerTestes
 
         var command = new AtualizarUsuarioCommand(
             usuario.Id,
-            new NomeUsuario("Daniel Barbosa"),
-            new Email("daniel.barbosa@hotmail.com"));
+            "Daniel Barbosa",
+            "daniel.barbosa@hotmail.com");
 
         // Act
         var acao = async () => await handler.Handle(command);
@@ -204,8 +204,8 @@ public sealed class AtualizarUsuarioCommandHandlerTestes
 
         var command = new AtualizarUsuarioCommand(
             usuario.Id,
-            new NomeUsuario("Daniel Barbosa"),
-            new Email("daniel.barbosa@hotmail.com"));
+            "Daniel Barbosa",
+            "daniel.barbosa@hotmail.com");
 
         using var cts = new CancellationTokenSource();
         var cancellationToken = cts.Token;
@@ -236,8 +236,8 @@ public sealed class AtualizarUsuarioCommandHandlerTestes
 
         var command = new AtualizarUsuarioCommand(
             usuario.Id,
-            new NomeUsuario("Daniel Barbosa"),
-            new Email("daniel.barbosa@hotmail.com"));
+            "Daniel Barbosa",
+            "daniel.barbosa@hotmail.com");
 
         // Act
         await handler.Handle(command);

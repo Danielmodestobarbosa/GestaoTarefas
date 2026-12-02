@@ -1,13 +1,10 @@
-﻿
-using MediatR;
+﻿using MediatR;
 using Tarefas.Application.Queries.Usuarios.DTOs;
+using Tarefas.Application.Queries.Usuarios.ObterUsuarioExterno;
 using Tarefas.Domain.Integration.Usuarios;
 
-namespace Tarefas.Application.Queries.Usuarios.ObterUsuarioExterno;
-
 public sealed class ObterUsuarioExternoQueryHandler(
-    IUsuarioGateway usuarioGateway,
-    UsuarioAcl usuarioAcl)
+    IUsuarioGateway usuarioGateway)
     : IRequestHandler<ObterUsuarioExternoQuery, ObterUsuarioExternoResultDto?>
 {
     public async Task<ObterUsuarioExternoResultDto?> Handle(
@@ -21,11 +18,9 @@ public sealed class ObterUsuarioExternoQueryHandler(
         if (usuarioExterno is null)
             return null;
 
-        var usuarioTraduzido = usuarioAcl.TraduzirUsuario(usuarioExterno);
-
         return new ObterUsuarioExternoResultDto(
             usuarioExterno.Id,
-            usuarioTraduzido.Nome,
-            usuarioTraduzido.Email);
+            usuarioExterno.Nome,
+            usuarioExterno.Email);
     }
 }

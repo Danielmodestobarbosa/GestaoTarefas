@@ -1,17 +1,18 @@
-﻿using Tarefas.Domain.Common.Base;
+﻿
 using Tarefas.Domain.Common.Eexceptions;
 using Tarefas.Domain.Common.Validations;
 
 namespace Tarefas.Domain.Usuarios.ValueObjects;
 
-public sealed class Email : ValueObject
-{ 
-    public string Endereco { get; private set; }
+public sealed record Email
+{
+    public string Endereco { get; }
 
-    public Email (string endereco)
+    public Email(string endereco)
     {
         Guard.AgainstNullOrWhiteSpace(
-            endereco, nameof(endereco), 
+            endereco,
+            nameof(endereco),
             "O endereço de email é obrigatório");
 
         endereco = endereco.Trim();
@@ -25,11 +26,5 @@ public sealed class Email : ValueObject
         Endereco = endereco;
     }
 
-    protected override IEnumerable<object> GetEqualityComponents()
-    {
-        yield return Endereco;
-    }
-
     public override string ToString() => Endereco;
 }
-

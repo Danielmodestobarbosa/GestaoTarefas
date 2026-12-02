@@ -1,5 +1,4 @@
 ﻿using MediatR;
-using Tarefas.Domain.Usuarios.ValueObjects;
 
 namespace Tarefas.Application.Commands.UsuarioCommands.CriarUsuario;
 

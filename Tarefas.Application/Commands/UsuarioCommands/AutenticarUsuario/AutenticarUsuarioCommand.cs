@@ -1,10 +1,9 @@
-﻿
-using MediatR;
-using Tarefas.Domain.Usuarios.ValueObjects;
+﻿using MediatR;
+
 
 namespace Tarefas.Application.Commands.UsuarioCommands.AutenticarUsuario;
 
 public sealed record AutenticarUsuarioCommand(
-    Email Email,
+    string Email,
     string Senha
 ) : IRequest<AutenticarUsuarioResultDto>;

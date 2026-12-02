@@ -17,9 +17,7 @@ public sealed class ObterUsuarioExternoQueryHandlerTests
             "daniel@email.com");
 
         var gateway = new FakeUsuarioGateway();
-        var acl = new UsuarioAcl();
-
-        var handler = new ObterUsuarioExternoQueryHandler(gateway, acl);
+        var handler = new ObterUsuarioExternoQueryHandler(gateway);
 
         var query = new ObterUsuarioExternoQuery(1);
 
@@ -38,9 +36,7 @@ public sealed class ObterUsuarioExternoQueryHandlerTests
     {
         // Arrange
         var gateway = new FakeUsuarioGateway();
-        var acl = new UsuarioAcl();
-
-        var handler = new ObterUsuarioExternoQueryHandler(gateway, acl);
+        var handler = new ObterUsuarioExternoQueryHandler(gateway);
 
         var query = new ObterUsuarioExternoQuery(999);
 
