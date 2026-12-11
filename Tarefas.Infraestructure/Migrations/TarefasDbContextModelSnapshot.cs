@@ -106,6 +106,9 @@ namespace Tarefas.Infrastructure.Migrations
 
                             b1.HasKey("UsuarioId");
 
+                            b1.HasIndex("Endereco")
+                                .IsUnique();
+
                             b1.ToTable("Usuarios");
 
                             b1.WithOwner()

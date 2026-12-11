@@ -33,6 +33,10 @@ public sealed class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
                 .HasColumnName("Email")
                 .IsRequired()
                 .HasMaxLength(254);
+
+            // Impede e-mails duplicados no banco de dados.
+            email.HasIndex(e => e.Endereco)
+                .IsUnique();
         });
 
         // Persiste o enum como texto.
