@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
@@ -20,6 +21,17 @@ public sealed class CustomWebApplicationFactory
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
+
+        // Fornece uma connection string para inicializar a API nos testes.
+        builder.ConfigureAppConfiguration((context, configuration) =>
+        {
+            configuration.AddInMemoryCollection(
+                new Dictionary<string, string?>
+                {
+                    ["ConnectionStrings:DefaultConnection"] =
+                        "Data Source=:memory:"
+                });
+        });
 
         _connection.Open();
 
@@ -44,6 +56,23 @@ public sealed class CustomWebApplicationFactory
 
     protected override IHost CreateHost(IHostBuilder builder)
     {
+        builder.ConfigureHostConfiguration(configuration =>
+        {
+            configuration.AddInMemoryCollection(
+                new Dictionary<string, string?>
+                {
+                    ["ConnectionStrings:DefaultConnection"] =
+                        "Data Source=:memory:",
+
+                    ["JWT:SecretKey"] =
+                        Convert.ToBase64String(
+                            System.Security.Cryptography.RandomNumberGenerator.GetBytes(64)),
+
+                    ["JWT:ValidIssuer"] = "Tarefas.Api",
+                    ["JWT:ValidAudience"] = "Tarefas.Client"
+                });
+        });
+
         var host = base.CreateHost(builder);
 
         using var scope = host.Services.CreateScope();

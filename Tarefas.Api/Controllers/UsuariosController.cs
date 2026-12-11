@@ -118,7 +118,6 @@ public class UsuariosController(IMediator mediator) : ControllerBase
 
     [HttpPatch("{id:guid}/desativar")]
     [EndpointSummary("Desativa um usuário ativo.")]
-    [AllowAnonymous]
     public async Task<IActionResult> DesativarUsuario(
         [FromRoute] Guid id,
         CancellationToken cancellationToken)

@@ -1,5 +1,3 @@
-
-
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
@@ -97,14 +95,24 @@ var jwtIssuer = builder.Configuration["JWT:ValidIssuer"]
 var jwtAudience = builder.Configuration["JWT:ValidAudience"]
     ?? throw new InvalidOperationException(
         "O Audience JWT não foi configurado.");
+// Valida o formato e o tamanho mínimo da chave secreta.
+byte[] jwtSecretKeyBytes;
 
-// Valida o tamanho mínimo da chave secreta.
-if (Encoding.UTF8.GetByteCount(jwtSecretKey) < 32)
+try
+{
+    jwtSecretKeyBytes = Convert.FromBase64String(jwtSecretKey);
+}
+catch (FormatException)
+{
+    throw new InvalidOperationException(
+        "A chave secreta JWT deve estar em um formato Base64 válido.");
+}
+
+if (jwtSecretKeyBytes.Length < 32)
 {
     throw new InvalidOperationException(
         "A chave secreta JWT deve possuir pelo menos 32 bytes.");
 }
-
 // Autenticação JWT.
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -121,7 +129,7 @@ builder.Services
             ValidAudience = jwtAudience,
 
             IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(jwtSecretKey)),
+                jwtSecretKeyBytes),
 
             ClockSkew = TimeSpan.Zero
         };

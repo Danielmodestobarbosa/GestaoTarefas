@@ -39,17 +39,23 @@ namespace Tarefas.Infrastructure.Security
 
             var validade = _configuration.GetValue<int>(
                 "JWT:TokenValidityInMinutes");
+            byte[] privateKey;
 
-            if (Encoding.UTF8.GetByteCount(secretKey) < 32)
+            try
+            {
+                privateKey = Convert.FromBase64String(secretKey);
+            }
+            catch (FormatException)
+            {
+                throw new InvalidOperationException(
+                    "A chave secreta JWT deve estar em um formato Base64 válido.");
+            }
+
+            if (privateKey.Length < 32)
+            {
                 throw new InvalidOperationException(
                     "A chave secreta JWT deve possuir pelo menos 32 bytes.");
-
-            if (validade <= 0)
-                throw new InvalidOperationException(
-                    "A validade do JWT deve ser maior que zero.");
-
-            // Converte a chave secreta em bytes.
-            var privateKey = Encoding.UTF8.GetBytes(secretKey);
+            }
 
             // Define a assinatura digital.
             var signingCredentials = new SigningCredentials(

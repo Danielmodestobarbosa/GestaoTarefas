@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Tarefas.Api.Requests.Tarefas;
 using Tarefas.Application.Commands.TarefaCommands.AtribuirUsuarioTarefa;
@@ -14,6 +15,7 @@ namespace Tarefas.Api.Controllers;
 
 [ApiController]
 [Route("api/tarefas")]
+[Authorize]
 public class TarefasController(IMediator mediator) : ControllerBase
 {
 
