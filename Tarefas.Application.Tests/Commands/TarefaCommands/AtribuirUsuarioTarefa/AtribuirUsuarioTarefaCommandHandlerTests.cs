@@ -3,6 +3,7 @@ using Tarefas.Application.Abstractions.Persistence;
 using Tarefas.Application.Commands.TarefaCommands.AtribuirUsuarioTarefa;
 using Tarefas.Application.Exceptions;
 using Tarefas.Application.Tests.Commands.FakesUnitOfWork;
+using Tarefas.Domain.Common.Eexceptions;
 using Tarefas.Domain.Tarefas.Entities;
 using Tarefas.Domain.Tarefas.Enums;
 using Tarefas.Domain.Tarefas.Events;
@@ -222,8 +223,8 @@ public sealed class AtribuirUsuarioTarefaCommandHandlerTests
 
         //Assert
         await acao.Should()
-            .ThrowAsync<NotFoundException>()
-            .WithMessage("Não é possível atribuir uma tarefa a um usuário inativo");
+            .ThrowAsync<DomainException>()
+            .WithMessage("Não é possível atribuir uma tarefa a um usuário inativo.");
 
         tarefa.UsuarioId.Should().BeNull();
         unitOfWork.QuantidadeDeCommits.Should().Be(0);

@@ -1,7 +1,7 @@
 ﻿
+using FluentValidation;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using System.ComponentModel.DataAnnotations;
 using Tarefas.Application.Exceptions;
 using Tarefas.Domain.Common.Eexceptions;
 
@@ -74,4 +74,3 @@ public sealed class TarefasExceptionHandler(
         return true;
     }
 }
-

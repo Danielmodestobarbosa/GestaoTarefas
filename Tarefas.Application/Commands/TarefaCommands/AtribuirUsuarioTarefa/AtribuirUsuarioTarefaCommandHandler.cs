@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using Tarefas.Application.Abstractions.Persistence;
 using Tarefas.Application.Exceptions;
+using Tarefas.Domain.Common.Eexceptions;
 using Tarefas.Domain.Usuarios.Enums;
 
 namespace Tarefas.Application.Commands.TarefaCommands.AtribuirUsuarioTarefa;
@@ -37,8 +38,8 @@ public sealed class AtribuirUsuarioTarefaCommandHandler(
 
         if (usuario.Status != StatusUsuario.Ativo)
         {
-            throw new NotFoundException(
-                "Não é possível atribuir uma tarefa a um usuário inativo");
+            throw new DomainException(
+                "Não é possível atribuir uma tarefa a um usuário inativo.");
         }
 
         tarefa.AtribuirUsuario(usuario.Id);

@@ -11,8 +11,8 @@ public sealed class CriarTarefaCommandValidator
         RuleFor(x => x.Titulo)
             .NotEmpty()
             .WithMessage("O título da tarefa é obrigatório.")
-            .MaximumLength(150)
-            .WithMessage("O título deve possuir no máximo 150 caracteres.");
+            .MaximumLength(100)
+            .WithMessage("O título deve possuir no máximo 100 caracteres.");
 
         RuleFor(x => x.Descricao)
             .NotEmpty()

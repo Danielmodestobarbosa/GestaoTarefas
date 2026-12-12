@@ -1078,8 +1078,8 @@ public sealed class TarefasControllerTests
 
 
 
-    [Fact(DisplayName = "Não deve atribuir usuário quando estiver inativo")]
-    public async Task AtribuirUsuario_DeveRetornarNotFound_QuandoUsuarioEstiverInativo()
+    [Fact(DisplayName = "Não deve atribuir tarefa a usuário inativo (HTTP 422)")]
+    public async Task AtribuirUsuario_DeveRetornarUnprocessableEntity_QuandoUsuarioEstiverInativo()
     {
         // Arrange - Criar usuário
         var usuarioRequest = new CriarUsuarioRequest(
@@ -1151,7 +1151,7 @@ public sealed class TarefasControllerTests
             request);
 
         // Assert
-        response.StatusCode.Should().Be(HttpStatusCode.NotFound);
+        response.StatusCode.Should().Be(HttpStatusCode.UnprocessableEntity);
     }
 
     [Fact(DisplayName = "Não deve atribuir usuário a uma tarefa cancelada")]
