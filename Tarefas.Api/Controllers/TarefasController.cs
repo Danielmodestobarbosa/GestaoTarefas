@@ -13,9 +13,9 @@ using Tarefas.Application.Queries.Tarefas.ObterTarefaPorIdQuery;
 
 namespace Tarefas.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/tarefas")]
-[Authorize]
 public class TarefasController(IMediator mediator) : ControllerBase
 {
 

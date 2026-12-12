@@ -15,8 +15,6 @@ using Tarefas.Application.Queries.Usuarios.ObterUsuarioExterno;
 using Tarefas.Application.Queries.Usuarios.ObterUsuarioPorId;
 using Tarefas.Application.Queries.Usuarios.ObterUsuarios;
 
-using Tarefas.Domain.Usuarios.ValueObjects;
-
 namespace Tarefas.Api.Controllers;
 
 [ApiController]

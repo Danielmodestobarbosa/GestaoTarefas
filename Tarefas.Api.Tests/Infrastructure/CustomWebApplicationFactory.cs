@@ -37,16 +37,13 @@ public sealed class CustomWebApplicationFactory
 
         builder.ConfigureServices(services =>
         {
-            // Remove os registros originais do DbContext.
             services.RemoveAll<TarefasDbContext>();
 
             services.RemoveAll<DbContextOptions<TarefasDbContext>>();
 
-            // Remove as configurações dos provedores anteriores.
             services.RemoveAll<
                 IDbContextOptionsConfiguration<TarefasDbContext>>();
 
-            // Registra SQLite para os testes.
             services.AddDbContext<TarefasDbContext>(options =>
             {
                 options.UseSqlite(_connection);

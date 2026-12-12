@@ -27,6 +27,17 @@ public sealed class AtualizarUsuarioCommandHandler(
         var nome = new NomeUsuario(request.Nome);
         var email = new Email(request.Email);
 
+        var usuarioExistente = await usuarioRepository.ObterUsuarioPorEmailAsync(
+            email.Endereco,
+            cancellationToken);
+
+        if (usuarioExistente is not null &&
+            usuarioExistente.Id != usuario.Id)
+        {
+            throw new InvalidOperationException(
+                "Já existe um usuário cadastrado com este e-mail.");
+        }
+
         usuario.AtualizarPerfil(nome, email);
 
         await unitOfWork.CommitAsync(cancellationToken);

@@ -15,6 +15,5 @@ public interface IUsuarioRepository
     Task AdicionarAsync(
         Usuario usuario, 
         CancellationToken cancellationToken = default);
-
 }
 

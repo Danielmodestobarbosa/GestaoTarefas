@@ -19,6 +19,16 @@ public sealed class CriarUsuarioCommandHandler(
         var nome = new NomeUsuario(request.Nome);
         var email = new Email(request.Email);
 
+        var usuarioExistente = await usuarioRepository.ObterUsuarioPorEmailAsync(
+            email.Endereco,
+            cancellationToken);
+
+        if (usuarioExistente is not null)
+        {
+            throw new InvalidOperationException(
+                "Já existe um usuário cadastrado com este e-mail.");
+        }
+
         var usuario = new Usuario(nome, email);
 
         var passwordHash = passwordHasher.HashPassword(request.Senha);

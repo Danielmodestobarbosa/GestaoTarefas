@@ -36,8 +36,11 @@ public sealed class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
 
             // Impede e-mails duplicados no banco de dados.
             email.HasIndex(e => e.Endereco)
-                .IsUnique();
+                .IsUnique()
+                .HasDatabaseName("IX_Usuarios_Email");
         });
+
+
 
         // Persiste o enum como texto.
         builder.Property(u => u.Status)
